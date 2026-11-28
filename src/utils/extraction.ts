@@ -143,3 +143,75 @@ export function extractOrderDetails(
     warnings,
   };
 }
+
+export interface ExtractedDelivery {
+  quantity: number;
+  unit: string;
+  warnings: string[];
+}
+
+export interface ExtractedInvoice {
+  quantity: number;
+  unit: string;
+  pricePerUnit: number;
+  warnings: string[];
+}
+
+export function extractDeliveryDetails(
+  input: string
+): ExtractedDelivery {
+  const text = normalizeText(input);
+
+  const quantityMatch = text.match(
+    /(\d+(?:\.\d+)?)\s*(cartons?|peti(?:es)?|boxes?|bori|bags?|kg|kilograms?|pieces?|pcs|units?)/i
+  );
+
+  const quantity = quantityMatch
+    ? parseNumber(quantityMatch[1])
+    : 0;
+
+  const unit = quantityMatch
+    ? quantityMatch[2].toLowerCase()
+    : '';
+
+  const warnings: string[] = [];
+
+  if (!quantity) warnings.push('Delivered quantity could not be identified.');
+  if (!unit) warnings.push('Delivery unit could not be identified.');
+
+  return { quantity, unit, warnings };
+}
+
+export function extractInvoiceDetails(
+  input: string
+): ExtractedInvoice {
+  const text = normalizeText(input);
+
+  const quantityMatch = text.match(
+    /(\d+(?:\.\d+)?)\s*(cartons?|peti(?:es)?|boxes?|bori|bags?|kg|kilograms?|pieces?|pcs|units?)/i
+  );
+
+  const priceMatch = text.match(
+    /\b(?:at|price|rate)\s*(?:rupees?\s*)?(\d+(?:\.\d+)?)/i
+  );
+
+  const quantity = quantityMatch
+    ? parseNumber(quantityMatch[1])
+    : 0;
+
+  const unit = quantityMatch
+    ? quantityMatch[2].toLowerCase()
+    : '';
+
+  const pricePerUnit = priceMatch
+    ? parseNumber(priceMatch[1])
+    : 0;
+
+  const warnings: string[] = [];
+
+  if (!quantity) warnings.push('Invoice quantity could not be identified.');
+  if (!unit) warnings.push('Invoice unit could not be identified.');
+  if (!pricePerUnit) warnings.push('Invoice price could not be identified.');
+
+  return { quantity, unit, pricePerUnit, warnings };
+}
