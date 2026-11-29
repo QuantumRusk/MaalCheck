@@ -1,4 +1,5 @@
 
+import { useState } from 'react';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import {
   Home as HomeIcon,
@@ -8,6 +9,7 @@ import {
 } from 'lucide-react';
 
 import Header from './components/Header';
+import Loading from './components/Loading';
 import Home from './pages/Home';
 import NewDelivery from './pages/NewDelivery';
 import Comparison from './pages/Comparison';
@@ -21,6 +23,8 @@ const navigation = [
 ];
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-slate-50">
@@ -56,6 +60,8 @@ function App() {
             ))}
           </div>
         </nav>
+
+        {isLoading && <Loading onComplete={() => setIsLoading(false)} />}
       </div>
     </BrowserRouter>
   );

@@ -42,7 +42,7 @@ const recentDeliveries = deliveries.slice(0, 3);
       Check every delivery.
     </h1>
 
-    <p className="mt-2 max-w-2xl text-base text-slate-600">
+    <p className="mx-auto mt-2 max-w-2xl text-center text-base text-slate-600">
       Keep track of what you ordered, what arrived and what you were billed.
     </p>
   </div>
