@@ -216,13 +216,13 @@ function NewDelivery() {
 
   const order = extractedOrder!.products[0];
 
-  if (
-    delivery.unit &&
-    invoice.unit &&
-    delivery.unit !== invoice.unit
-  ) {
-    warnings.push('Delivery and invoice units do not match.');
-  }
+  if (delivery.unit && delivery.unit !== order.unit) {
+  warnings.push('Delivered unit does not match the original order unit.');
+}
+
+if (invoice.unit && invoice.unit !== order.unit) {
+  warnings.push('Invoice unit does not match the original order unit.');
+}
 
   if (
     delivery.quantity > order.quantity
@@ -318,7 +318,7 @@ setDeliveryReviewed(true);
         <p className="mt-1 text-xl font-bold text-blue-950">
           {extractedOrder!.products[0].quantity}
         </p>
-        <p className="text-xs text-blue-800">Cartons</p>
+        <p className="text-xs text-blue-800">{extractedOrder!.products[0].unit}</p>
       </div>
 
       <div className="rounded-lg bg-emerald-50 p-4">
@@ -326,7 +326,7 @@ setDeliveryReviewed(true);
         <p className="mt-1 text-xl font-bold text-emerald-950">
           {extractDeliveryDetails(deliveryText).quantity}
         </p>
-        <p className="text-xs text-emerald-800">As reported</p>
+        <p className="text-xs text-emerald-800">{extractDeliveryDetails(deliveryText).unit}</p>
       </div>
 
       <div className="rounded-lg bg-amber-50 p-4">
@@ -334,7 +334,7 @@ setDeliveryReviewed(true);
         <p className="mt-1 text-xl font-bold text-amber-950">
           {extractInvoiceDetails(invoiceText).quantity}
         </p>
-        <p className="text-xs text-amber-800">As billed</p>
+        <p className="text-xs text-amber-800">{extractInvoiceDetails(invoiceText).unit}</p>
       </div>
     </div>
 
@@ -379,7 +379,7 @@ setDeliveryReviewed(true);
             Quantity difference at invoice rate: <strong>₹{comparison.quantityDifferenceCost.toLocaleString('en-IN')}</strong>
           </p>
           <p>
-            Price difference on delivered cartons: <strong>₹{comparison.priceDifferenceCost.toLocaleString('en-IN')}</strong>
+            Price difference on delivered units: <strong>₹{comparison.priceDifferenceCost.toLocaleString('en-IN')}</strong>
           </p>
         </div>
       </div>

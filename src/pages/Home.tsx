@@ -85,10 +85,10 @@ const recentDeliveries = deliveries.slice(0, 3);
           <div className="rounded-lg bg-blue-50 p-3">
             <Package className="h-6 w-6 text-blue-700" />
           </div>
-          <span className="text-xs font-medium text-slate-400">DEMO DATA</span>
+          
         </div>
 
-        <p className="mt-4 text-3xl font-bold text-slate-900">12</p>
+        <p className="mt-4 text-3xl font-bold text-slate-900">{totalDeliveries}</p>
         <p className="mt-1 text-sm text-slate-600">Deliveries checked</p>
       </div>
 
@@ -97,10 +97,10 @@ const recentDeliveries = deliveries.slice(0, 3);
           <div className="rounded-lg bg-red-50 p-3">
             <AlertTriangle className="h-6 w-6 text-red-700" />
           </div>
-          <span className="text-xs font-medium text-slate-400">DEMO DATA</span>
+          
         </div>
 
-        <p className="mt-4 text-3xl font-bold text-slate-900">3</p>
+        <p className="mt-4 text-3xl font-bold text-slate-900">{discrepancyCount}</p>
         <p className="mt-1 text-sm text-slate-600">Potential discrepancies</p>
       </div>
 
@@ -109,10 +109,10 @@ const recentDeliveries = deliveries.slice(0, 3);
           <div className="rounded-lg bg-emerald-50 p-3">
             <ClipboardCheck className="h-6 w-6 text-emerald-700" />
           </div>
-          <span className="text-xs font-medium text-slate-400">DEMO DATA</span>
+          
         </div>
 
-        <p className="mt-4 text-3xl font-bold text-slate-900">9</p>
+        <p className="mt-4 text-3xl font-bold text-slate-900">{matchingCount}</p>
         <p className="mt-1 text-sm text-slate-600">Matching deliveries</p>
       </div>
 
