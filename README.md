@@ -6,8 +6,8 @@ MaalCheck helps small shopkeepers verify supplier deliveries against their origi
 
 ## Live Demo
 
-- **Live Application:** [[Add Vercel deployment link](https://maal-check.vercel.app/)]
-- **Demo Video:** [Add YouTube video link]
+- **Live Application:** [[Vercel Link](https://maal-check.vercel.app/)]
+- **Demo Video:** [[Demo Link](youtube.com)]
 
 ## Problem
 
@@ -125,4 +125,4 @@ The prototype focuses on making delivery verification simpler, faster, and more 
 
 ## License
 
-This project is developed as a hackathon prototype. Add an appropriate open-source license if you intend to distribute or reuse the code under specific terms.
+This project is developed as a hackathon prototype.
