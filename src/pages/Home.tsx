@@ -7,7 +7,27 @@ import {
   Clock3,
   CheckCircle2,
 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  getSavedDeliveries,
+  type SavedDeliveryRecord,
+} from '../utils/storage';
 function Home() {
+  const [deliveries, setDeliveries] = useState<SavedDeliveryRecord[]>([]);
+
+useEffect(() => {
+  setDeliveries(getSavedDeliveries());
+}, []);
+
+const totalDeliveries = deliveries.length;
+
+const discrepancyCount = deliveries.filter(
+  (delivery) => delivery.hasDiscrepancy
+).length;
+
+const matchingCount = totalDeliveries - discrepancyCount;
+
+const recentDeliveries = deliveries.slice(0, 3);
   return (
     
 <section className="mx-auto max-w-screen-2xl space-y-8">
@@ -100,80 +120,82 @@ function Home() {
   </div>
 
   {/* Recent activity */}
-  <div className="rounded-xl border border-slate-200 bg-white">
+  {/* Recent activity */}
+<div className="rounded-xl border border-slate-200 bg-white">
 
-    <div className="flex items-center justify-between border-b border-slate-200 p-5">
-      <div>
-        <h2 className="font-bold text-slate-900">Recent deliveries</h2>
+  <div className="flex items-center justify-between border-b border-slate-200 p-5">
+    <div>
+      <h2 className="font-bold text-slate-900">Recent deliveries</h2>
+      <p className="mt-1 text-sm text-slate-500">
+        Your latest saved delivery records
+      </p>
+    </div>
+
+    <Link
+      to="/history"
+      className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+    >
+      View history
+      <ArrowRight className="h-4 w-4" />
+    </Link>
+  </div>
+
+  <div className="divide-y divide-slate-100">
+
+    {recentDeliveries.length === 0 ? (
+      <div className="px-5 py-10 text-center">
+        <Package className="mx-auto h-8 w-8 text-slate-400" />
+        <p className="mt-3 font-semibold text-slate-800">
+          No deliveries yet
+        </p>
         <p className="mt-1 text-sm text-slate-500">
-          Sample activity for the prototype
+          Your saved deliveries will appear here.
         </p>
       </div>
+    ) : (
+      recentDeliveries.map((delivery) => (
+        <div
+          key={delivery.id}
+          className="flex items-center gap-3 p-5"
+        >
+          <div
+            className={`rounded-full p-2.5 ${
+              delivery.hasDiscrepancy ? 'bg-red-50' : 'bg-emerald-50'
+            }`}
+          >
+            {delivery.hasDiscrepancy ? (
+              <AlertTriangle className="h-5 w-5 text-red-600" />
+            ) : (
+              <CheckCircle2 className="h-5 w-5 text-emerald-700" />
+            )}
+          </div>
 
-      <Link
-        to="/history"
-        className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
-      >
-        View history
-        <ArrowRight className="h-4 w-4" />
-      </Link>
-    </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-semibold text-slate-900">
+              {delivery.productName}
+            </p>
 
-    <div className="divide-y divide-slate-100">
+            <p className="mt-1 text-sm text-slate-500">
+              {delivery.supplierName} · {delivery.deliveredQuantity} of{' '}
+              {delivery.orderedQuantity} {delivery.unit} delivered
+            </p>
+          </div>
 
-      <div className="flex items-center gap-3 p-5">
-        <div className="rounded-full bg-red-50 p-2.5">
-          <AlertTriangle className="h-5 w-5 text-red-600" />
+          <span
+            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${
+              delivery.hasDiscrepancy
+                ? 'bg-red-50 text-red-700'
+                : 'bg-emerald-50 text-emerald-700'
+            }`}
+          >
+            {delivery.hasDiscrepancy ? 'Mismatch' : 'Matched'}
+          </span>
         </div>
+      ))
+    )}
 
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold text-slate-900">Fortune Sunflower Oil</p>
-          <p className="mt-1 text-sm text-slate-500">
-            Gupta Distributors · 8 of 10 cartons delivered
-          </p>
-        </div>
-
-        <span className="shrink-0 rounded-full bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700">
-          Mismatch
-        </span>
-      </div>
-
-      <div className="flex items-center gap-3 p-5">
-        <div className="rounded-full bg-emerald-50 p-2.5">
-          <CheckCircle2 className="h-5 w-5 text-emerald-700" />
-        </div>
-
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold text-slate-900">Tata Salt</p>
-          <p className="mt-1 text-sm text-slate-500">
-            City Wholesale · All quantities matched
-          </p>
-        </div>
-
-        <span className="shrink-0 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
-          Matched
-        </span>
-      </div>
-
-      <div className="flex items-center gap-3 p-5">
-        <div className="rounded-full bg-amber-50 p-2.5">
-          <Clock3 className="h-5 w-5 text-amber-700" />
-        </div>
-
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold text-slate-900">Amul Butter</p>
-          <p className="mt-1 text-sm text-slate-500">
-            Sharma Suppliers · Awaiting invoice verification
-          </p>
-        </div>
-
-        <span className="shrink-0 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">
-          Pending
-        </span>
-      </div>
-
-    </div>
   </div>
+</div>
 
 </section>
 

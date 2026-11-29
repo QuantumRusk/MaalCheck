@@ -238,12 +238,28 @@ function NewDelivery() {
     return;
   }
 
-  const result = calculateDeliveryComparison(
+  let result: DeliveryComparison;
+
+try {
+  result = calculateDeliveryComparison(
     delivery.quantity,
     invoice.quantity,
     invoice.pricePerUnit,
     order.pricePerUnit
   );
+} catch (error) {
+  setComparisonWarnings([
+    error instanceof Error
+      ? error.message
+      : 'Invalid delivery or invoice values.',
+  ]);
+
+  setComparison(null);
+  setDeliveryReviewed(false);
+  return;
+}
+
+setComparison(result);
 
   setComparison(result);
 
@@ -308,7 +324,7 @@ setDeliveryReviewed(true);
       <div className="rounded-lg bg-emerald-50 p-4">
         <p className="text-sm text-emerald-800">Delivered</p>
         <p className="mt-1 text-xl font-bold text-emerald-950">
-          {deliveryText.match(/\d+/)?.[0] ?? '—'}
+          {extractDeliveryDetails(deliveryText).quantity}
         </p>
         <p className="text-xs text-emerald-800">As reported</p>
       </div>
@@ -316,7 +332,7 @@ setDeliveryReviewed(true);
       <div className="rounded-lg bg-amber-50 p-4">
         <p className="text-sm text-amber-800">Invoiced</p>
         <p className="mt-1 text-xl font-bold text-amber-950">
-          {invoiceText.match(/\d+/)?.[0] ?? '—'}
+          {extractInvoiceDetails(invoiceText).quantity}
         </p>
         <p className="text-xs text-amber-800">As billed</p>
       </div>
@@ -360,7 +376,7 @@ setDeliveryReviewed(true);
 
         <div className="mt-5 space-y-2 border-t border-red-200 pt-4 text-sm text-red-900">
           <p>
-            Missing cartons billed: <strong>₹{comparison.missingQuantityCost.toLocaleString('en-IN')}</strong>
+            Quantity difference at invoice rate: <strong>₹{comparison.quantityDifferenceCost.toLocaleString('en-IN')}</strong>
           </p>
           <p>
             Price difference on delivered cartons: <strong>₹{comparison.priceDifferenceCost.toLocaleString('en-IN')}</strong>
