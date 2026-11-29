@@ -1,0 +1,8 @@
+
+services:
+  maalcheck:
+    build: .
+    container_name: maalcheck
+    ports:
+      - "3000:80"
+    restart: unless-stopped
