@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -21,7 +22,53 @@ import {
 } from '../utils/calculations';
 import { saveDeliveryRecord } from '../utils/storage';
 
+const warningTranslationKeys: Record<string, string> = {
+  'Quantity could not be identified.': 'newDelivery.warnings.quantityMissing',
+  'Unit could not be identified.': 'newDelivery.warnings.unitMissing',
+  'Agreed price could not be identified.':
+    'newDelivery.warnings.agreedPriceMissing',
+  'Supplier name could not be identified.':
+    'newDelivery.warnings.supplierMissing',
+  'Product name could not be identified.':
+    'newDelivery.warnings.productMissing',
+  'Delivered quantity could not be identified.':
+    'newDelivery.warnings.deliveredQuantityMissing',
+  'Delivery unit could not be identified.':
+    'newDelivery.warnings.deliveryUnitMissing',
+  'Invoice quantity could not be identified.':
+    'newDelivery.warnings.invoiceQuantityMissing',
+  'Invoice unit could not be identified.':
+    'newDelivery.warnings.invoiceUnitMissing',
+  'Invoice price could not be identified.':
+    'newDelivery.warnings.invoicePriceMissing',
+  'Delivered unit does not match the original order unit.':
+    'newDelivery.warnings.deliveredUnitMismatch',
+  'Invoice unit does not match the original order unit.':
+    'newDelivery.warnings.invoiceUnitMismatch',
+  'Delivered quantity exceeds the original order.':
+    'newDelivery.warnings.deliveredQuantityTooLarge',
+  'Invalid delivery or invoice values.':
+    'newDelivery.warnings.invalidValues',
+  'Delivered quantity must be a valid number.':
+    'newDelivery.warnings.deliveredQuantityNotNumber',
+  'Invoiced quantity must be a valid number.':
+    'newDelivery.warnings.invoicedQuantityNotNumber',
+  'Invoice price must be a valid number.':
+    'newDelivery.warnings.invoicePriceNotNumber',
+  'Agreed price must be a valid number.':
+    'newDelivery.warnings.agreedPriceNotNumber',
+  'Delivered quantity must be greater than zero.':
+    'newDelivery.warnings.deliveredQuantityPositive',
+  'Invoiced quantity must be greater than zero.':
+    'newDelivery.warnings.invoicedQuantityPositive',
+  'Invoice price must be greater than zero.':
+    'newDelivery.warnings.invoicePricePositive',
+  'Agreed price must be greater than zero.':
+    'newDelivery.warnings.agreedPricePositive',
+};
+
 function NewDelivery() {
+  const { t } = useTranslation();
   const [orderText, setOrderText] = useState('');
   const [extractedOrder, setExtractedOrder] = useState<ExtractedOrder | null>(null);
   const [confirmed, setConfirmed] = useState(false);
@@ -44,20 +91,20 @@ function NewDelivery() {
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-emerald-700"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to dashboard
+          {t('common.backToDashboard')}
         </Link>
 
         <div className="mt-6">
           <p className="text-sm font-semibold text-emerald-700">
-            STEP 1 OF 3
+            {t('newDelivery.stepOne')}
           </p>
 
           <h1 className="mt-2 text-3xl font-bold text-slate-900">
-            Record your order
+            {t('newDelivery.title')}
           </h1>
 
           <p className="mt-2 text-base leading-7 text-slate-600">
-            Tell MaalCheck what you ordered from your supplier.
+            {t('newDelivery.description')}
           </p>
         </div>
       </div>
@@ -69,28 +116,30 @@ function NewDelivery() {
           </div>
 
           <div>
-            <h2 className="font-bold text-slate-900">Order details</h2>
+            <h2 className="font-bold text-slate-900">
+              {t('newDelivery.orderDetails')}
+            </h2>
             <p className="text-sm text-slate-500">
-              Use your voice to describe the order.
+              {t('newDelivery.orderInstructions')}
             </p>
           </div>
         </div>
 
         <VoiceInput
-          label="What did you order?"
+          label={t('newDelivery.orderQuestion')}
           value={orderText}
           onChange={setOrderText}
-          placeholder="Example: Order 10 carton Fortune oil from Gupta Distributors at 1450 rupees each..."
+          placeholder={t('newDelivery.orderPlaceholder')}
           sampleText={sampleOrder}
         />
 
         <div className="mt-6 rounded-lg bg-blue-50 p-4 text-sm leading-6 text-blue-900">
-          <p className="font-semibold">What should you mention?</p>
+          <p className="font-semibold">{t('newDelivery.mentionHeading')}</p>
           <ul className="mt-2 list-inside list-disc space-y-1">
-            <li>Product name</li>
-            <li>Supplier name</li>
-            <li>Quantity and unit</li>
-            <li>Agreed price per unit</li>
+            <li>{t('newDelivery.productName')}</li>
+            <li>{t('newDelivery.supplierName')}</li>
+            <li>{t('newDelivery.quantityAndUnit')}</li>
+            <li>{t('newDelivery.agreedPricePerUnit')}</li>
           </ul>
         </div>
 
@@ -105,33 +154,56 @@ function NewDelivery() {
   setConfirmed(false);
 }}
           >
-            Review order details
+            {t('newDelivery.reviewOrder')}
             <ArrowRight className="h-5 w-5" />
           </button>
         </div>
         {extractedOrder && (
   <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">
     <h2 className="text-xl font-bold text-slate-900">
-      Review extracted details
+      {t('newDelivery.reviewExtracted')}
     </h2>
 
     <div className="mt-4 space-y-3 text-sm text-slate-700">
-      <p>Supplier: <strong>{extractedOrder.supplierName || 'Not identified'}</strong></p>
+      <p>
+        {t('common.supplier')}:{' '}
+        <strong>
+          {extractedOrder.supplierName || t('common.notIdentified')}
+        </strong>
+      </p>
 
       {extractedOrder.products.map((product) => (
         <div key={product.id} className="space-y-2">
-          <p>Product: <strong>{product.name || 'Not identified'}</strong></p>
-          <p>Quantity: <strong>{product.quantity} {product.unit}</strong></p>
-          <p>Agreed price: <strong>₹{product.pricePerUnit.toLocaleString('en-IN')}</strong></p>
+          <p>
+            {t('common.product')}:{' '}
+            <strong>{product.name || t('common.notIdentified')}</strong>
+          </p>
+          <p>
+            {t('common.quantity')}:{' '}
+            <strong>
+              {product.quantity} {product.unit}
+            </strong>
+          </p>
+          <p>
+            {t('common.agreedPrice')}:{' '}
+            <strong>
+              ₹{product.pricePerUnit.toLocaleString('en-IN')}
+            </strong>
+          </p>
         </div>
       ))}
 
-      <p>Total order value: <strong>₹{extractedOrder.totalAmount.toLocaleString('en-IN')}</strong></p>
+      <p>
+        {t('newDelivery.totalOrderValue')}:{' '}
+        <strong>
+          ₹{extractedOrder.totalAmount.toLocaleString('en-IN')}
+        </strong>
+      </p>
     </div>
 
     {extractedOrder.warnings.length > 0 && (
       <div className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
-        <strong>Please check:</strong>
+        <strong>{t('common.pleaseCheck')}:</strong>
         <ul className="mt-2 list-disc pl-5">
           {extractedOrder.warnings.map((warning) => (
             <li key={warning}>{warning}</li>
@@ -146,12 +218,12 @@ function NewDelivery() {
       onClick={() => {setRecordSaved(false);setConfirmed(true)}}
               className="mt-5 w-full rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white disabled:opacity-40"
     >
-      Confirm Order
+      {t('newDelivery.confirmOrder')}
     </button>
 
     {confirmed && (
       <p className="mt-3 font-medium text-emerald-700">
-        Order details confirmed successfully.
+        {t('newDelivery.orderConfirmed')}
       </p>
     )}
 
@@ -160,45 +232,51 @@ function NewDelivery() {
 
     <div>
       <p className="text-sm font-semibold text-emerald-700">
-        STEP 2 OF 3
+        {t('newDelivery.stepTwo')}
       </p>
       <h2 className="mt-2 text-2xl font-bold text-slate-900">
-        Record delivery and invoice
+        {t('newDelivery.recordDeliveryInvoice')}
       </h2>
       <p className="mt-2 text-sm leading-6 text-slate-600">
-        Tell us what the supplier actually delivered and what is written on the invoice.
+        {t('newDelivery.deliveryInvoiceInstructions')}
       </p>
     </div>
 
     <div className="rounded-xl bg-emerald-50 p-4">
-      <p className="font-semibold text-emerald-900">Your confirmed order</p>
+      <p className="font-semibold text-emerald-900">
+        {t('newDelivery.confirmedOrder')}
+      </p>
       <p className="mt-2 text-sm text-emerald-800">
         {extractedOrder.supplierName} · {extractedOrder.products[0].name}
       </p>
       <p className="mt-1 text-sm text-emerald-800">
-        Ordered: {extractedOrder.products[0].quantity} {extractedOrder.products[0].unit} at ₹{extractedOrder.products[0].pricePerUnit.toLocaleString('en-IN')} each
+        {t('newDelivery.orderedSummary', {
+          quantity: extractedOrder.products[0].quantity,
+          unit: extractedOrder.products[0].unit,
+          price: extractedOrder.products[0].pricePerUnit.toLocaleString('en-IN'),
+        })}
       </p>
     </div>
 
     <VoiceInput
-      label="1. What was actually delivered?"
+      label={t('newDelivery.deliveryQuestion')}
       value={deliveryText}
       onChange={(value) => {
         setDeliveryText(value);
         setDeliveryReviewed(false);
       }}
-      placeholder="Example: Only 8 cartons arrived."
+      placeholder={t('newDelivery.deliveryPlaceholder')}
       sampleText="Only 8 cartons of Fortune Sunflower Oil arrived."
     />
 
     <VoiceInput
-      label="2. What does the invoice say?"
+      label={t('newDelivery.invoiceQuestion')}
       value={invoiceText}
       onChange={(value) => {
         setInvoiceText(value);
         setDeliveryReviewed(false);
       }}
-      placeholder="Example: Invoice says 10 cartons at 1480 rupees each."
+      placeholder={t('newDelivery.invoicePlaceholder')}
       sampleText="Invoice says 10 cartons of Fortune Sunflower Oil at 1480 rupees each."
     />
 
@@ -265,41 +343,40 @@ setComparison(result);
 
 const orderProduct = extractedOrder!.products[0];
 
-const message = `Namaste ${extractedOrder!.supplierName},
-
-Aaj ki delivery aur invoice check karte waqt kuch differences mile hain.
-
-Product: ${orderProduct.name}
-
-Order kiya tha: ${orderProduct.quantity} ${orderProduct.unit}
-Actual delivery: ${delivery.quantity} ${delivery.unit}
-Invoice mein quantity: ${invoice.quantity} ${invoice.unit}
-
-Agreed rate: ₹${orderProduct.pricePerUnit} per unit
-Invoice rate: ₹${invoice.pricePerUnit} per unit
-
-Potential billing difference: ₹${Math.abs(result.difference).toLocaleString('en-IN')}
-
-Kripya ek baar delivery aur invoice details verify kar dijiye. Ho sakta hai koi entry mistake hui ho.
-
-Dhanyavaad.`;
+const message = t('newDelivery.supplierMessage', {
+  supplierName: extractedOrder!.supplierName,
+  productName: orderProduct.name,
+  orderedQuantity: orderProduct.quantity,
+  orderedUnit: orderProduct.unit,
+  deliveredQuantity: delivery.quantity,
+  deliveredUnit: delivery.unit,
+  invoiceQuantity: invoice.quantity,
+  invoiceUnit: invoice.unit,
+  agreedPrice: orderProduct.pricePerUnit.toLocaleString('en-IN'),
+  invoicePrice: invoice.pricePerUnit.toLocaleString('en-IN'),
+  difference: Math.abs(result.difference).toLocaleString('en-IN'),
+});
 
 setDisputeMessage(result.hasDiscrepancy ? message : '');
 setDeliveryReviewed(true);
 }}
       className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-40"
     >
-      Review delivery and invoice
+      {t('newDelivery.reviewDeliveryInvoice')}
       <ArrowRight className="h-5 w-5" />
     </button>
 
     
 {comparisonWarnings.length > 0 && (
   <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4">
-    <h3 className="font-bold text-amber-900">Please check the details</h3>
+    <h3 className="font-bold text-amber-900">
+      {t('newDelivery.warningsTitle')}
+    </h3>
     <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-800">
       {comparisonWarnings.map((warning) => (
-        <li key={warning}>{warning}</li>
+        <li key={warning}>
+          {t(warningTranslationKeys[warning] ?? warning)}
+        </li>
       ))}
     </ul>
   </div>
@@ -309,12 +386,12 @@ setDeliveryReviewed(true);
   <div className="mt-6 space-y-5 rounded-xl border border-slate-200 bg-white p-5">
 
     <h2 className="text-xl font-bold text-slate-900">
-      Delivery comparison
+      {t('newDelivery.comparisonTitle')}
     </h2>
 
     <div className="grid gap-3 sm:grid-cols-3">
       <div className="rounded-lg bg-blue-50 p-4">
-        <p className="text-sm text-blue-800">Ordered</p>
+        <p className="text-sm text-blue-800">{t('common.ordered')}</p>
         <p className="mt-1 text-xl font-bold text-blue-950">
           {extractedOrder!.products[0].quantity}
         </p>
@@ -322,7 +399,7 @@ setDeliveryReviewed(true);
       </div>
 
       <div className="rounded-lg bg-emerald-50 p-4">
-        <p className="text-sm text-emerald-800">Delivered</p>
+        <p className="text-sm text-emerald-800">{t('common.delivered')}</p>
         <p className="mt-1 text-xl font-bold text-emerald-950">
           {extractDeliveryDetails(deliveryText).quantity}
         </p>
@@ -330,7 +407,7 @@ setDeliveryReviewed(true);
       </div>
 
       <div className="rounded-lg bg-amber-50 p-4">
-        <p className="text-sm text-amber-800">Invoiced</p>
+        <p className="text-sm text-amber-800">{t('common.invoiced')}</p>
         <p className="mt-1 text-xl font-bold text-amber-950">
           {extractInvoiceDetails(invoiceText).quantity}
         </p>
@@ -340,17 +417,19 @@ setDeliveryReviewed(true);
 
     <div className="space-y-3 rounded-lg bg-slate-50 p-4 text-sm">
       <div className="flex justify-between gap-3">
-        <span className="text-slate-600">Invoice total</span>
+        <span className="text-slate-600">{t('common.invoiceTotal')}</span>
         <strong>₹{comparison.invoiceTotal.toLocaleString('en-IN')}</strong>
       </div>
 
       <div className="flex justify-between gap-3">
-        <span className="text-slate-600">Expected value of delivered goods</span>
+        <span className="text-slate-600">{t('common.expectedValue')}</span>
         <strong>₹{comparison.expectedValue.toLocaleString('en-IN')}</strong>
       </div>
 
       <div className="flex justify-between gap-3 border-t border-slate-200 pt-3">
-        <span className="font-semibold text-slate-900">Difference</span>
+        <span className="font-semibold text-slate-900">
+          {t('common.difference')}
+        </span>
         <strong>₹{Math.abs(comparison.difference).toLocaleString('en-IN')}</strong>
       </div>
     </div>
@@ -360,7 +439,7 @@ setDeliveryReviewed(true);
         <div className="flex items-center gap-2">
           <AlertTriangle className="h-6 w-6 text-red-700" />
           <h3 className="text-lg font-bold text-red-900">
-            Potential billing discrepancy
+            {t('common.potentialDiscrepancy')}
           </h3>
         </div>
 
@@ -370,26 +449,28 @@ setDeliveryReviewed(true);
 
         <p className="mt-1 text-sm text-red-800">
           {comparison.difference > 0
-            ? 'The invoice value exceeds the expected value of the goods received.'
-            : 'The invoice value is below the expected value of the goods received.'}
+            ? t('common.invoiceExceeds')
+            : t('common.invoiceBelow')}
         </p>
 
         <div className="mt-5 space-y-2 border-t border-red-200 pt-4 text-sm text-red-900">
           <p>
-            Quantity difference at invoice rate: <strong>₹{comparison.quantityDifferenceCost.toLocaleString('en-IN')}</strong>
+            {t('newDelivery.quantityDifferenceAtInvoiceRate')}:{' '}
+            <strong>₹{comparison.quantityDifferenceCost.toLocaleString('en-IN')}</strong>
           </p>
           <p>
-            Price difference on delivered units: <strong>₹{comparison.priceDifferenceCost.toLocaleString('en-IN')}</strong>
+            {t('newDelivery.priceDifferenceOnDeliveredUnits')}:{' '}
+            <strong>₹{comparison.priceDifferenceCost.toLocaleString('en-IN')}</strong>
           </p>
         </div>
       </div>
     ) : (
       <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
         <h3 className="font-bold text-emerald-900">
-          All values match
+          {t('common.allValuesMatch')}
         </h3>
         <p className="mt-1 text-sm text-emerald-800">
-          No billing discrepancy was identified in this comparison.
+          {t('newDelivery.noBillingDiscrepancy')}
         </p>
       </div>
     )}
@@ -401,14 +482,15 @@ setDeliveryReviewed(true);
   <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-5">
 
     <h2 className="text-xl font-bold text-emerald-900">
-      Contact your supplier
+      {t('newDelivery.contactSupplier')}
     </h2>
 
     <p className="mt-2 text-sm text-emerald-800">
-      MaalCheck has prepared a polite message. Review and edit it before sending.
+      {t('newDelivery.preparedMessage')}
     </p>
 
     <textarea
+      aria-label={t('newDelivery.supplierMessageLabel')}
       value={disputeMessage}
       onChange={(e) => setDisputeMessage(e.target.value)}
       rows={10}
@@ -422,7 +504,7 @@ setDeliveryReviewed(true);
         onClick={() => navigator.clipboard.writeText(disputeMessage)}
         className="rounded-xl border border-emerald-700 bg-white px-5 py-3 font-semibold text-emerald-800 hover:bg-emerald-50"
       >
-        Copy message
+        {t('newDelivery.copyMessage')}
       </button>
 
       <button
@@ -433,13 +515,13 @@ setDeliveryReviewed(true);
         }}
         className="rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900"
       >
-        Open WhatsApp
+        {t('newDelivery.openWhatsApp')}
       </button>
 
     </div>
 
     <p className="mt-3 text-xs text-emerald-800">
-      Review the message carefully before sending it to your supplier.
+      {t('newDelivery.reviewBeforeSending')}
     </p>
 
   </div>
@@ -450,11 +532,11 @@ setDeliveryReviewed(true);
   <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
 
     <h3 className="text-lg font-bold text-slate-900">
-      Save this delivery
+      {t('newDelivery.saveTitle')}
     </h3>
 
     <p className="mt-1 text-sm text-slate-600">
-      Save the verified order, delivery and invoice details to your history.
+      {t('newDelivery.saveDescription')}
     </p>
 
     <button
@@ -494,18 +576,20 @@ setDeliveryReviewed(true);
           setRecordSaved(true);
         } catch (error) {
           console.error('Could not save delivery:', error);
-          alert('Unable to save this delivery. Please try again.');
+          alert(t('newDelivery.saveFailure'));
         }
       }}
       className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
     >
-      {recordSaved ? 'Delivery Saved' : 'Save Delivery Record'}
+      {recordSaved
+        ? t('newDelivery.savedButton')
+        : t('newDelivery.saveButton')}
     </button>
 
     {recordSaved && (
       <p className="mt-3 text-sm font-medium text-emerald-700">
         <CheckCircle2 className="mr-1 inline h-4 w-4" />
-        Delivery successfully saved to your history.
+        {t('newDelivery.saveSuccess')}
       </p>
     )}
 
@@ -521,7 +605,7 @@ setDeliveryReviewed(true);
       </div>
 
       <p className="text-center text-sm text-slate-500">
-        Your order details will be reviewed before they are saved.
+        {t('newDelivery.reviewNote')}
       </p>
 
     </section>

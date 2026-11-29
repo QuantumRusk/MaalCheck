@@ -8,11 +8,13 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   getSavedDeliveries,
   type SavedDeliveryRecord,
 } from '../utils/storage';
 function Home() {
+  const { t } = useTranslation();
   const [deliveries, setDeliveries] = useState<SavedDeliveryRecord[]>([]);
 
 useEffect(() => {
@@ -35,15 +37,15 @@ const recentDeliveries = deliveries.slice(0, 3);
   {/* Welcome section */}
   <div>
     <p className="text-sm font-semibold tracking-wide text-emerald-700">
-      YOUR SHOP OVERVIEW
+      {t('home.eyebrow')}
     </p>
 
     <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-      Check every delivery.
+      {t('home.title')}
     </h1>
 
     <p className="mx-auto mt-2 max-w-2xl text-center text-base text-slate-600">
-      Keep track of what you ordered, what arrived and what you were billed.
+      {t('home.description')}
     </p>
   </div>
 
@@ -51,15 +53,15 @@ const recentDeliveries = deliveries.slice(0, 3);
   <div className="flex flex-col justify-between gap-5 rounded-2xl bg-emerald-800 p-6 text-white sm:flex-row sm:items-center sm:p-8">
     <div>
       <p className="text-sm font-medium text-emerald-100">
-        READY FOR A NEW DELIVERY?
+        {t('home.actionEyebrow')}
       </p>
 
       <h2 className="mt-2 text-2xl font-bold">
-        Verify your supplier's delivery
+        {t('home.actionTitle')}
       </h2>
 
       <p className="mt-2 max-w-lg text-sm leading-6 text-emerald-100">
-        Compare your order, delivered goods and invoice before approving payment.
+        {t('home.actionDescription')}
       </p>
     </div>
 
@@ -67,7 +69,7 @@ const recentDeliveries = deliveries.slice(0, 3);
       to="/new-delivery"
       className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-emerald-800 transition hover:bg-emerald-50"
     >
-      <span>Check New Delivery</span>
+      <span>{t('home.checkNewDelivery')}</span>
       <ArrowRight className="h-5 w-5" />
     </Link>
   </div>
@@ -75,7 +77,7 @@ const recentDeliveries = deliveries.slice(0, 3);
   {/* Summary cards */}
   <div>
     <h2 className="mb-4 text-lg font-bold text-slate-900">
-      Your activity
+      {t('home.activity')}
     </h2>
 
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -89,7 +91,9 @@ const recentDeliveries = deliveries.slice(0, 3);
         </div>
 
         <p className="mt-4 text-3xl font-bold text-slate-900">{totalDeliveries}</p>
-        <p className="mt-1 text-sm text-slate-600">Deliveries checked</p>
+        <p className="mt-1 text-sm text-slate-600">
+          {t('home.deliveriesChecked')}
+        </p>
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-white p-5">
@@ -101,7 +105,9 @@ const recentDeliveries = deliveries.slice(0, 3);
         </div>
 
         <p className="mt-4 text-3xl font-bold text-slate-900">{discrepancyCount}</p>
-        <p className="mt-1 text-sm text-slate-600">Potential discrepancies</p>
+        <p className="mt-1 text-sm text-slate-600">
+          {t('home.potentialDiscrepancies')}
+        </p>
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-white p-5 sm:col-span-2 lg:col-span-1">
@@ -113,7 +119,9 @@ const recentDeliveries = deliveries.slice(0, 3);
         </div>
 
         <p className="mt-4 text-3xl font-bold text-slate-900">{matchingCount}</p>
-        <p className="mt-1 text-sm text-slate-600">Matching deliveries</p>
+        <p className="mt-1 text-sm text-slate-600">
+          {t('home.matchingDeliveries')}
+        </p>
       </div>
 
     </div>
@@ -125,9 +133,9 @@ const recentDeliveries = deliveries.slice(0, 3);
 
   <div className="flex items-center justify-between border-b border-slate-200 p-5">
     <div>
-      <h2 className="font-bold text-slate-900">Recent deliveries</h2>
+      <h2 className="font-bold text-slate-900">{t('home.recentDeliveries')}</h2>
       <p className="mt-1 text-sm text-slate-500">
-        Your latest saved delivery records
+        {t('home.recentDescription')}
       </p>
     </div>
 
@@ -135,7 +143,7 @@ const recentDeliveries = deliveries.slice(0, 3);
       to="/history"
       className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
     >
-      View history
+      {t('home.viewHistory')}
       <ArrowRight className="h-4 w-4" />
     </Link>
   </div>
@@ -146,10 +154,10 @@ const recentDeliveries = deliveries.slice(0, 3);
       <div className="px-5 py-10 text-center">
         <Package className="mx-auto h-8 w-8 text-slate-400" />
         <p className="mt-3 font-semibold text-slate-800">
-          No deliveries yet
+          {t('home.emptyTitle')}
         </p>
         <p className="mt-1 text-sm text-slate-500">
-          Your saved deliveries will appear here.
+          {t('home.emptyDescription')}
         </p>
       </div>
     ) : (
@@ -188,7 +196,7 @@ const recentDeliveries = deliveries.slice(0, 3);
                 : 'bg-emerald-50 text-emerald-700'
             }`}
           >
-            {delivery.hasDiscrepancy ? 'Mismatch' : 'Matched'}
+            {delivery.hasDiscrepancy ? t('home.mismatch') : t('home.matched')}
           </span>
         </div>
       ))

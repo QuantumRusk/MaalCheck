@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -14,6 +15,7 @@ import {
 } from '../utils/storage';
 
 function Comparison() {
+  const { t } = useTranslation();
   const [deliveries, setDeliveries] = useState<SavedDeliveryRecord[]>([]);
 
   useEffect(() => {
@@ -39,15 +41,15 @@ function Comparison() {
       {/* Page heading */}
       <div>
         <p className="text-sm font-semibold tracking-wide text-emerald-700">
-          DELIVERY ANALYSIS
+          {t('comparison.eyebrow')}
         </p>
 
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
-          Delivery Comparison
+          {t('comparison.title')}
         </h1>
 
         <p className="mt-2 text-slate-600">
-          Review potential billing discrepancies in your deliveries.
+          {t('comparison.description')}
         </p>
       </div>
 
@@ -60,7 +62,7 @@ function Comparison() {
             {deliveries.length}
           </p>
           <p className="mt-1 text-sm text-slate-600">
-            Total comparisons
+            {t('comparison.totalComparisons')}
           </p>
         </div>
 
@@ -70,7 +72,7 @@ function Comparison() {
             {discrepancyCount}
           </p>
           <p className="mt-1 text-sm text-slate-600">
-            Potential discrepancies
+            {t('home.potentialDiscrepancies')}
           </p>
         </div>
 
@@ -80,7 +82,7 @@ function Comparison() {
             {matchingCount}
           </p>
           <p className="mt-1 text-sm text-slate-600">
-            Matching deliveries
+            {t('home.matchingDeliveries')}
           </p>
         </div>
 
@@ -92,10 +94,10 @@ function Comparison() {
         <div className="flex items-center justify-between border-b border-slate-200 p-5">
           <div>
             <h2 className="font-bold text-slate-900">
-              Requires attention
+              {t('comparison.requiresAttention')}
             </h2>
             <p className="mt-1 text-sm text-slate-500">
-              Deliveries with potential billing discrepancies
+              {t('comparison.discrepancyDescription')}
             </p>
           </div>
 
@@ -109,11 +111,11 @@ function Comparison() {
             <Package className="mx-auto h-10 w-10 text-slate-400" />
 
             <h3 className="mt-4 font-bold text-slate-900">
-              No comparisons yet
+              {t('comparison.emptyTitle')}
             </h3>
 
             <p className="mx-auto mt-2 max-w-sm text-sm text-slate-500">
-              Check and save your first delivery to see its comparison here.
+              {t('comparison.emptyDescription')}
             </p>
 
             <Link
@@ -121,7 +123,7 @@ function Comparison() {
               className="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900"
             >
               <PlusCircle className="h-5 w-5" />
-              Check new delivery
+              {t('comparison.checkNewDelivery')}
             </Link>
           </div>
 
@@ -132,12 +134,11 @@ function Comparison() {
             <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
 
             <h3 className="mt-4 font-bold text-slate-900">
-              All deliveries are matching
+              {t('comparison.allMatchingTitle')}
             </h3>
 
             <p className="mx-auto mt-2 max-w-sm text-sm text-slate-500">
-              No potential billing discrepancies were found.
-              You have {matchingCount} matching deliveries.
+              {t('comparison.allMatchingDescription', { count: matchingCount })}
             </p>
           </div>
 
@@ -176,7 +177,7 @@ function Comparison() {
 
                   <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700">
                     <AlertTriangle className="h-4 w-4" />
-                    Discrepancy found
+                    {t('comparison.discrepancyFound')}
                   </span>
 
                 </div>
@@ -185,7 +186,9 @@ function Comparison() {
                 <div className="mt-5 grid grid-cols-3 gap-2">
 
                   <div className="rounded-lg bg-blue-50 p-3">
-                    <p className="text-xs text-blue-800">Ordered</p>
+                    <p className="text-xs text-blue-800">
+                      {t('comparison.ordered')}
+                    </p>
                     <p className="mt-1 text-xl font-bold text-blue-950">
                       {delivery.orderedQuantity}
                     </p>
@@ -195,7 +198,9 @@ function Comparison() {
                   </div>
 
                   <div className="rounded-lg bg-emerald-50 p-3">
-                    <p className="text-xs text-emerald-800">Delivered</p>
+                    <p className="text-xs text-emerald-800">
+                      {t('comparison.delivered')}
+                    </p>
                     <p className="mt-1 text-xl font-bold text-emerald-950">
                       {delivery.deliveredQuantity}
                     </p>
@@ -205,7 +210,9 @@ function Comparison() {
                   </div>
 
                   <div className="rounded-lg bg-amber-50 p-3">
-                    <p className="text-xs text-amber-800">Invoiced</p>
+                    <p className="text-xs text-amber-800">
+                      {t('comparison.invoiced')}
+                    </p>
                     <p className="mt-1 text-xl font-bold text-amber-950">
                       {delivery.invoicedQuantity}
                     </p>
@@ -270,8 +277,8 @@ function Comparison() {
 
                   <p className="mt-1 text-xs text-red-700">
                     {delivery.discrepancy > 0
-                      ? 'Invoice value exceeds the expected value of goods received.'
-                      : 'Invoice value is below the expected value of goods received.'}
+                      ? t('comparison.invoiceExceeds')
+                      : t('comparison.invoiceBelow')}
                   </p>
 
                 </div>

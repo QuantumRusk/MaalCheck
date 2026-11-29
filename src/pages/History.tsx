@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft,
   AlertTriangle,
@@ -13,6 +14,7 @@ import {
 } from '../utils/storage';
 
 function History() {
+  const { t } = useTranslation();
   const [deliveries, setDeliveries] = useState<SavedDeliveryRecord[]>([]);
 
   useEffect(() => {
@@ -41,20 +43,20 @@ function History() {
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-emerald-700"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to dashboard
+          {t('common.backToDashboard')}
         </Link>
 
         <div className="mt-6">
           <p className="text-sm font-semibold tracking-wide text-emerald-700">
-            YOUR RECORDS
+            {t('history.eyebrow')}
           </p>
 
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
-            Delivery History
+            {t('history.title')}
           </h1>
 
           <p className="mt-2 text-slate-600">
-            Review your previously checked orders, deliveries and invoices.
+            {t('history.description')}
           </p>
         </div>
       </div>
@@ -71,7 +73,7 @@ function History() {
               {deliveries.length}
             </p>
             <p className="text-sm text-slate-600">
-              Saved deliveries
+              {t('history.savedDeliveries')}
             </p>
           </div>
         </div>
@@ -83,18 +85,18 @@ function History() {
           <Package className="mx-auto h-10 w-10 text-slate-400" />
 
           <h2 className="mt-4 text-lg font-bold text-slate-900">
-            No deliveries saved yet
+            {t('history.emptyTitle')}
           </h2>
 
           <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
-            Once you check and save a delivery, it will appear here.
+            {t('history.emptyDescription')}
           </p>
 
           <Link
             to="/new-delivery"
             className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900"
           >
-            Check a new delivery
+            {t('history.checkNewDelivery')}
           </Link>
         </div>
       ) : (
@@ -112,7 +114,9 @@ function History() {
                   </h2>
 
                   <p className="mt-1 text-sm text-slate-600">
-                    Supplier: {delivery.supplierName}
+                    {t('history.supplierLine', {
+                      supplierName: delivery.supplierName,
+                    })}
                   </p>
 
                   <p className="mt-1 text-xs text-slate-400">
@@ -123,33 +127,39 @@ function History() {
                 {delivery.hasDiscrepancy ? (
                   <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700">
                     <AlertTriangle className="h-3.5 w-3.5" />
-                    Discrepancy found
+                    {t('history.discrepancyFound')}
                   </span>
                 ) : (
                   <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    Values matched
+                    {t('history.valuesMatched')}
                   </span>
                 )}
               </div>
 
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div className="rounded-lg bg-slate-50 p-3">
-                  <p className="text-xs text-slate-500">Ordered</p>
+                  <p className="text-xs text-slate-500">
+                    {t('history.ordered')}
+                  </p>
                   <p className="mt-1 font-semibold text-slate-900">
                     {delivery.orderedQuantity} {delivery.unit}
                   </p>
                 </div>
 
                 <div className="rounded-lg bg-slate-50 p-3">
-                  <p className="text-xs text-slate-500">Delivered</p>
+                  <p className="text-xs text-slate-500">
+                    {t('history.delivered')}
+                  </p>
                   <p className="mt-1 font-semibold text-slate-900">
                     {delivery.deliveredQuantity} {delivery.unit}
                   </p>
                 </div>
 
                 <div className="rounded-lg bg-slate-50 p-3">
-                  <p className="text-xs text-slate-500">Invoiced</p>
+                  <p className="text-xs text-slate-500">
+                    {t('history.invoiced')}
+                  </p>
                   <p className="mt-1 font-semibold text-slate-900">
                     {delivery.invoicedQuantity} {delivery.unit}
                   </p>
@@ -158,28 +168,36 @@ function History() {
 
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <p className="text-xs text-slate-500">Agreed price per unit</p>
+                  <p className="text-xs text-slate-500">
+                    {t('history.agreedPricePerUnit')}
+                  </p>
                   <p className="mt-1 font-medium text-slate-800">
                     {formatCurrency(delivery.agreedPrice)}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-slate-500">Invoiced price per unit</p>
+                  <p className="text-xs text-slate-500">
+                    {t('history.invoicedPricePerUnit')}
+                  </p>
                   <p className="mt-1 font-medium text-slate-800">
                     {formatCurrency(delivery.invoicedPrice)}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-slate-500">Expected value of goods received</p>
+                  <p className="text-xs text-slate-500">
+                    {t('history.expectedValue')}
+                  </p>
                   <p className="mt-1 font-medium text-slate-800">
                     {formatCurrency(delivery.expectedValue)}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-slate-500">Total invoice value</p>
+                  <p className="text-xs text-slate-500">
+                    {t('history.totalInvoiceValue')}
+                  </p>
                   <p className="mt-1 font-medium text-slate-800">
                     {formatCurrency(delivery.invoiceTotal)}
                   </p>
@@ -198,8 +216,8 @@ function History() {
 
                   <p className="mt-1 text-xs text-red-700">
                     {delivery.discrepancy > 0
-                      ? 'The invoice value exceeds the expected value of goods received.'
-                      : 'The invoice value is below the expected value of goods received.'}
+                      ? t('history.invoiceExceeds')
+                      : t('history.invoiceBelow')}
                   </p>
                 </div>
               )}

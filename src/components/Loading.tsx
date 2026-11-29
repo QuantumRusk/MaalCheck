@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 type LoadingProps = {
   onComplete: () => void;
@@ -8,6 +9,7 @@ const FADE_DURATION_MS = 700;
 const PROGRESS_STEPS = 10;
 
 function Loading({ onComplete }: LoadingProps) {
+  const { t } = useTranslation();
   const [durationMs] = useState(
     () => 2000 + Math.floor(Math.random() * 2001),
   );
@@ -49,13 +51,13 @@ function Loading({ onComplete }: LoadingProps) {
           className="m-0 text-3xl font-normal tracking-normal"
           style={{ color: '#000', fontFamily: 'system-ui, sans-serif' }}
         >
-          Namaste : Raju Bhaiya
+          {t('app.loadingGreeting', { name: 'Raju Bhaiya' })}
         </h1>
         <p className="mt-2 text-sm text-gray-500">
-          (Name only for demo purpose)
+          {t('app.loadingNote')}
         </p>
         <div
-          aria-label="Loading"
+          aria-label={t('app.loading')}
           aria-valuemax={100}
           aria-valuemin={0}
           aria-valuenow={progress}

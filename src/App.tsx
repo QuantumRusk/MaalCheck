@@ -7,6 +7,7 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   Home as HomeIcon,
   PlusCircle,
@@ -22,13 +23,14 @@ import Comparison from './pages/Comparison';
 import History from './pages/History';
 
 const navigation = [
-  { name: 'Home', path: '/', icon: HomeIcon },
-  { name: 'New Delivery', path: '/new-delivery', icon: PlusCircle },
-  { name: 'Comparison', path: '/comparison', icon: GitCompareArrows },
-  { name: 'History', path: '/history', icon: HistoryIcon },
+  { nameKey: 'nav.home', path: '/', icon: HomeIcon },
+  { nameKey: 'nav.newDelivery', path: '/new-delivery', icon: PlusCircle },
+  { nameKey: 'nav.comparison', path: '/comparison', icon: GitCompareArrows },
+  { nameKey: 'nav.history', path: '/history', icon: HistoryIcon },
 ];
 
 function CopyrightFooter() {
+  const { t } = useTranslation();
   const [isAtBottom, setIsAtBottom] = useState(false);
   const { pathname } = useLocation();
 
@@ -59,13 +61,14 @@ function CopyrightFooter() {
 
   return (
     <footer className="fixed inset-x-0 bottom-16.25 z-40 flex h-9 items-center justify-center border-t border-slate-200 bg-white px-4 text-xs text-slate-500">
-      © 2026 Anumeh Patil. All rights reserved.
+      {t('app.footer')}
     </footer>
   );
 }
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
+  const { t } = useTranslation();
 
   return (
     <BrowserRouter>
@@ -85,7 +88,7 @@ function App() {
 
         <nav className="fixed bottom-0 left-0 z-50 w-full border-t border-slate-200 bg-white">
           <div className="mx-auto grid max-w-2xl grid-cols-4">
-            {navigation.map(({ name, path, icon: Icon }) => (
+            {navigation.map(({ nameKey, path, icon: Icon }) => (
               <NavLink
                 key={path}
                 to={path}
@@ -99,7 +102,7 @@ function App() {
                 }
               >
                 <Icon className="h-5 w-5" />
-                <span>{name}</span>
+                <span>{t(nameKey)}</span>
               </NavLink>
             ))}
           </div>
