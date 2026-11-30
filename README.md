@@ -7,7 +7,7 @@ MaalCheck helps small shopkeepers verify supplier deliveries against their origi
 ## Live Demo
 
 - **Live Application:** [[Vercel Link](https://maal-check.vercel.app/)]
-- **Demo Video:** [[Demo Link](youtube.com)]
+- **Demo Video:** [[Demo Link](https://youtu.be/XJSZaBu2kSA)]
 
 ## Problem
 
